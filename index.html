@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Climate Change Awareness</title>
+  <style>
+    :root {
+      --bg-color: #f8f9fa;
+      --text-color: #333;
+      --nav-bg: rgba(255,255,255,0.9);
+      --nav-text: #000;
+      --tab-bg: #e0e0e0;
+      --tab-active-bg: #0077cc;
+      --tab-active-text: #fff;
+      --button-bg: #0077cc;
+      --button-text: #fff;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      transition: background 0.4s, color 0.4s;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: var(--nav-bg);
+      backdrop-filter: blur(5px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 20px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      z-index: 100;
+    }
+
+    nav h1 {
+      font-size: 24px;
+      font-weight: bold;
+      color: var(--nav-text);
+    }
+
+    nav button {
+      margin-left: 10px;
+      padding: 8px 12px;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+
+    nav button.tab-btn {
+      background: var(--tab-bg);
+      color: var(--nav-text);
+    }
+
+    nav button.tab-btn.active {
+      background: var(--tab-active-bg);
+      color: var(--tab-active-text);
+    }
+
+    nav button#darkToggle {
+      background: var(--button-bg);
+      color: var(--button-text);
+    }
+
+    header {
+      height: 300px;
+      background: url('https://media.hswstatic.com/eyJidWNrZXQiOiJjb250ZW50Lmhzd3N0YXRpYy5jb20iLCJrZXkiOiJnaWZcL2V5ZS1vZi10b3JuYWRvLTEuanBnIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjoyOTB9fX0=') center/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+      margin-top: 60px;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.7);
+    }
+
+    header h1 {
+      font-size: 48px;
+      margin: 0;
+    }
+
+    header p {
+      font-size: 18px;
+    }
+
+    .content {
+      max-width: 900px;
+      margin: 0 auto 50px;
+      padding: 0 20px;
+    }
+
+    .section {
+      margin-bottom: 30px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section img {
+      width: 100%;
+      max-height: 250px;
+      object-fit: cover;
+      border-radius: 15px;
+    }
+
+    .section h2 {
+      font-size: 24px;
+      margin: 10px 0 5px;
+    }
+
+    .section p {
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    body.dark {
+      --bg-color: #121212;
+      --text-color: #e0e0e0;
+      --nav-bg: rgba(20,20,20,0.9);
+      --nav-text: #e0e0e0;
+      --tab-bg: #333;
+      --tab-active-bg: #00aaff;
+      --tab-active-text: #fff;
+      --button-bg: #00aaff;
+      --button-text: #fff;
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <h1>Climate Change</h1>
+  <div>
+    <button class="tab-btn active" id="tab-effects-btn" onclick="showTab('effects')">Effects</button>
+    <button class="tab-btn" id="tab-solutions-btn" onclick="showTab('solutions')">Solutions</button>
+    <button id="darkToggle" onclick="toggleDarkMode()">Dark Mode</button>
+  </div>
+</nav>
+
+<header>
+  <h1>Climate Change Awareness</h1>
+  <p>Written and Published by Rishi Kumar</p>
+</header>
+
+<div class="content">
+  <div id="effects">
+    <div class="section">
+      <img src="https://www.economist.com/content-assets/images/20230617_AMP502.jpg" alt="Extreme Weather">
+      <h2>Extreme Weather</h2>
+      <p>Climate change has significantly increased the frequency, intensity, and unpredictability of extreme weather events around the world. Rising global temperatures cause more evaporation from oceans and lakes, adding extra moisture to the atmosphere, which fuels stronger storms, hurricanes, and heavy rainfall events. Heatwaves are becoming hotter and longer, while droughts are more severe in many regions due to shifting precipitation patterns. Warmer ocean surfaces intensify tropical storms, leading to more destructive hurricanes and cyclones. In addition, climate change alters jet streams and weather systems, making some storms stall over areas for longer periods, increasing flooding risks. These intensified weather events disrupt agriculture, infrastructure, and ecosystems, creating long-term economic and environmental challenges for communities worldwide.</p>
+    </div>
+
+    <div class="section">
+      <img src="https://images.ctfassets.net/i04syw39vv9p/3hESNldEYNMEnydVbGSXaA/96ac950acc0d29dd5ae0633748874d4f/013251910.jpg?w=1200&h=800&q=70&fit=fill&fm=jpg" alt="Melting Polar Ice Caps">
+      <h2>Melting of the Polar Ice Caps</h2>
+      <p>Rising global temperatures are causing the polar ice caps to melt at unprecedented rates. The Arctic and Antarctic regions are particularly sensitive to warming, and even small temperature increases can lead to significant ice loss. Melting ice contributes to rising sea levels, which threaten coastal communities and low-lying nations with flooding and erosion. It also disrupts ecosystems, leaving animals such as polar bears, seals, and penguins with shrinking habitats and reduced access to food. Furthermore, the loss of reflective ice surfaces decreases the Earth’s albedo, meaning less sunlight is reflected back into space, which accelerates global warming in a feedback loop. The melting of polar ice caps is therefore both a consequence and a driver of climate change, creating cascading effects on the planet’s climate system.</p>
+    </div>
+
+    <div class="section">
+      <img src="https://assets.site-static.com/userFiles/1102/image/natural_disaster_statistics/Major_Natural_Disasters_Per_Year_Average.jpg" alt="Natural Disasters">
+      <h2>Increasing Number of Natural Disasters</h2>
+      <p>Climate change is driving a notable increase in both the frequency and severity of natural disasters. Higher global temperatures intensify storms, floods, wildfires, droughts, and heatwaves, making disasters more destructive than in the past. Warmer oceans provide more energy for hurricanes, leading to stronger winds and heavier rainfall. Prolonged droughts increase wildfire risks, while rising sea levels amplify the impact of storm surges in coastal areas. These disasters disrupt communities, destroy infrastructure, threaten food and water supplies, and create economic and humanitarian crises. The increasing frequency of natural disasters highlights the urgent need for climate adaptation measures and mitigation strategies to protect both people and ecosystems.</p>
+    </div>
+  </div>
+
+  <div id="solutions" style="display:none;">
+    <div class="section">
+      <img src="https://media.wired.com/photos/66f6d9e8edd5b22be7017791/1:1/w_2897,h_2897,c_limit/GettyImages-1681913304.jpg" alt="Solar Power">
+      <h2>Solar Power</h2>
+      <p>Solar power is a clean and renewable energy source that captures sunlight and converts it into electricity using solar panels composed of photovoltaic cells. When sunlight hits these cells, it creates an electric current, which can be used to power homes, businesses, and even entire communities. Solar energy reduces dependence on fossil fuels, lowers greenhouse gas emissions, and provides a sustainable solution for long-term energy needs. By investing in solar power, we can harness a limitless energy source while protecting the environment.</p>
+    </div>
+    <div class="section">
+      <img src="https://www.sterlingtt.com/wp-content/themes/yootheme/cache/92/wind-turbines-pexels-kervin-edward-lara-3976320-928d0d59.jpeg" alt="Wind Power">
+      <h2>Wind Power</h2>
+      <p>Wind power is a vital renewable energy source that helps reduce reliance on fossil fuels and fight climate change. Wind turbines capture the kinetic energy of moving air and convert it into electricity. Large blades connected to a generator spin as the wind blows, producing electrical energy without releasing harmful emissions. Wind power provides a clean, sustainable solution for electricity generation, lowers energy costs, and contributes to a healthier, greener planet.</p>
+    </div>
+    <div class="section">
+      <img src="https://www.internationalrivers.org/wp-content/uploads/sites/86/2022/04/dam-op.webp" alt="Hydroelectric Power">
+      <h2>Hydroelectric Power</h2>
+      <p>Hydroelectric power generates electricity by harnessing the energy of flowing or falling water. Dams or water turbines channel the movement of water to spin turbines, which then drive generators to produce electricity. Hydropower is a renewable and reliable source of energy that produces very low greenhouse gas emissions. It not only provides clean energy but also supports water management and irrigation in many communities, making it an important tool for sustainable development.</p>
+    </div>
+    <div class="section">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Vogtle_NPP.jpg/500px-Vogtle_NPP.jpg" alt="Nuclear Power">
+      <h2>Nuclear Power</h2>
+      <p>Nuclear power produces large amounts of electricity by using controlled nuclear reactions to heat water and create steam, which then turns turbines connected to generators. It is a low-carbon energy source, meaning it generates minimal greenhouse gas emissions compared to fossil fuels. Modern nuclear reactors are designed with safety systems to prevent accidents and manage waste responsibly. Nuclear energy can provide a stable, reliable supply of electricity, complementing renewable sources like solar and wind in the transition to a clean energy future.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  function showTab(tab) {
+    const effects = document.getElementById('effects');
+    const solutions = document.getElementById('solutions');
+    const tabEffectsBtn = document.getElementById('tab-effects-btn');
+    const tabSolutionsBtn = document.getElementById('tab-solutions-btn');
+
+    if(tab === 'effects') {
+      effects.style.display = 'block';
+      solutions.style.display = 'none';
+      tabEffectsBtn.classList.add('active');
+      tabSolutionsBtn.classList.remove('active');
+      fadeInSections(effects);
+    } else {
+      effects.style.display = 'none';
+      solutions.style.display = 'block';
+      tabEffectsBtn.classList.remove('active');
+      tabSolutionsBtn.classList.add('active');
+      fadeInSections(solutions);
+    }
+  }
+
+  function fadeInSections(container) {
+    const sections = container.querySelectorAll('.section');
+    sections.forEach((sec, i) => {
+      sec.classList.remove('visible');
+      setTimeout(() => sec.classList.add('visible'), i * 200);
+    });
+  }
+
+  function toggleDarkMode() {
+    document.body.classList.toggle('dark');
+  }
+
+  window.onload = () => {
+    fadeInSections(document.getElementById('effects'));
+  }
+</script>
+
+</body>
+</html>
